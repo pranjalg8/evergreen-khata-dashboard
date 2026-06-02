@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evergreen Khata Ledger</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="mast">
+        <div>
+          <p class="eyebrow">Evergreen grocery vendor account</p>
+          <h1>Khata ledger</h1>
+          <p class="subtitle">
+            Receipt-backed monthly totals, dated transactions, and itemised bill lines from the WhatsApp export.
+          </p>
+        </div>
+        <div class="kpis" aria-label="Summary metrics">
+          <div class="kpi">
+            <span>Total spend</span>
+            <strong id="grandTotal">...</strong>
+          </div>
+          <div class="kpi">
+            <span>Transactions</span>
+            <strong id="transactionCount">...</strong>
+          </div>
+          <div class="kpi">
+            <span>Bill items</span>
+            <strong id="itemCount">...</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Filters">
+        <label>
+          <span>Month</span>
+          <select id="monthFilter"></select>
+        </label>
+        <label>
+          <span>Search item</span>
+          <input id="searchInput" type="search" placeholder="mango, egg, garlic..." />
+        </label>
+        <button id="resetButton" type="button">Reset</button>
+      </section>
+
+      <section class="grid">
+        <article class="panel wide">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Month view</p>
+              <h2>Spend by month</h2>
+            </div>
+            <p id="rangeLabel" class="panel-note"></p>
+          </div>
+          <div id="monthlyBars" class="bars" aria-label="Monthly spending bar chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Top items</p>
+              <h2>Item spend</h2>
+            </div>
+          </div>
+          <div id="topItems" class="rank-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Frequency</p>
+              <h2>Most bought</h2>
+            </div>
+          </div>
+          <div id="frequentItems" class="rank-list compact"></div>
+        </article>
+      </section>
+
+      <section class="panel ledger-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Receipt drilldown</p>
+            <h2>Dated transactions</h2>
+          </div>
+          <p id="filteredTotal" class="panel-note"></p>
+        </div>
+        <div id="ledger" class="ledger"></div>
+      </section>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
